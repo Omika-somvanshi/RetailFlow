@@ -16,129 +16,45 @@ The project demonstrates a complete ETL workflow with automated orchestration, d
 
 \## 🏗️ Architecture
 
+Raw Retail Data
+      |
+     v
+   Extract
+      |
+      v
+  Transform
+      |
+      v
+   Validate
+      |
+      v
+     Load
+      |
+      v
+  PostgreSQL
 
 
-```text
-
-&#x20;                ┌──────────────────┐
-
-&#x20;                │   Raw Retail     │
-
-&#x20;                │      Data        │
-
-&#x20;                └────────┬─────────┘
-
-&#x20;                         │
-
-&#x20;                         ▼
-
-&#x20;                ┌──────────────────┐
-
-&#x20;                │     EXTRACT      │
-
-&#x20;                │      Python      │
-
-&#x20;                └────────┬─────────┘
-
-&#x20;                         │
-
-&#x20;                         ▼
-
-&#x20;                ┌──────────────────┐
-
-&#x20;                │    TRANSFORM     │
-
-&#x20;                │     Pandas       │
-
-&#x20;                └────────┬─────────┘
-
-&#x20;                         │
-
-&#x20;                         ▼
-
-&#x20;                ┌──────────────────┐
-
-&#x20;                │     VALIDATE     │
-
-&#x20;                │   Data Quality   │
-
-&#x20;                └────────┬─────────┘
-
-&#x20;                         │
-
-&#x20;                         ▼
-
-&#x20;                ┌──────────────────┐
-
-&#x20;                │       LOAD       │
-
-&#x20;                │   PostgreSQL     │
-
-&#x20;                └────────┬─────────┘
-
-&#x20;                         │
-
-&#x20;                         ▼
-
-&#x20;                ┌──────────────────┐
-
-&#x20;                │  Apache Airflow  │
-
-&#x20;                │  Orchestration   │
-
-&#x20;                └──────────────────┘
 
 🔄 Pipeline Workflow
 
-
-
 The RetailFlow pipeline follows four main stages:
 
-
-
-1\. Extract
-
-
-
+1. Extract
 Reads retail datasets from the source data directory.
 
-
-
-2\. Transform
-
-
-
+2. Transform
 Cleans and transforms the datasets using Python and Pandas.
 
-
-
-3\. Validate
-
-
-
+3. Validate
 Performs data-quality validation before the data is loaded into the database.
 
-
-
-4\. Load
-
-
-
+4. Load
 Loads the processed datasets into PostgreSQL.
-
-
-
 Apache Airflow orchestrates the complete workflow and manages task dependencies.
-
-
 
 📊 Datasets
 
-
-
 RetailFlow processes the following datasets:
-
-
 
 Customers
 
@@ -156,15 +72,15 @@ Processed files include:
 
 
 
-customers\_clean.csv
+customers_clean.csv
 
-orders\_clean.csv
+orders_clean.csv
 
-order\_items\_clean.csv
+order_items_clean.csv
 
-payments\_clean.csv
+payments_clean.csv
 
-products\_clean.csv
+products_clean.csv
 
 🛠️ Tech Stack
 
@@ -184,7 +100,7 @@ Docker	Containerization
 
 Docker Compose	Multi-container environment
 
-Git \& GitHub	Version control
+Git & GitHub Version control
 
 📁 Project Structure
 
@@ -198,7 +114,7 @@ RetailFlow/
 
 │   ├── dags/
 
-│   │   └── retailflow\_pipeline.py
+│   │   └── retailflow_pipeline.py
 
 │   ├── logs/
 
@@ -238,39 +154,32 @@ RetailFlow/
 
 ⚙️ How to Run
 
-1\. Clone the repository
+1. Clone the repository
 
 git clone https://github.com/Omika-somvanshi/RetailFlow.git
 
 cd RetailFlow
 
-2\. Start Docker services
+2. Start Docker services
 
 docker compose up -d
 
-3\. Check running containers
+3. Check running containers
 
 docker compose ps
-
-
-
 The Airflow services, PostgreSQL, and Redis should be running.
 
 
-
-4\. Verify the Airflow DAG
-
+4. Verify the Airflow DAG
 docker exec airflow-airflow-worker-1 airflow dags list
-
-
 
 Look for:
 
 
 
-retailflow\_pipeline
+retailflow_pipeline
 
-5\. Trigger the pipeline
+5. Trigger the pipeline
 
 
 
@@ -294,7 +203,7 @@ customers
 
 orders
 
-order\_items
+order_items
 
 payments
 
@@ -314,7 +223,7 @@ The main DAG is:
 
 
 
-retailflow\_pipeline
+retailflow_pipeline
 
 
 
@@ -324,23 +233,20 @@ The workflow consists of:
 
 extract
 
-&#x20;  ↓
+ ↓
 
 transform
 
-&#x20;  ↓
+  ↓
 
 validate
 
-&#x20;  ↓
+  ↓
 
 load
 
 
-
 Airflow provides:
-
-
 
 Task orchestration
 
@@ -358,15 +264,9 @@ Workflow scheduling
 
 🐳 Docker Environment
 
-
-
 RetailFlow runs in a containerized environment using Docker Compose.
 
-
-
 The environment includes:
-
-
 
 Airflow API Server
 
@@ -386,15 +286,9 @@ Redis
 
 Docker makes the development environment reproducible and easier to manage.
 
-
-
 🎯 Project Objectives
 
-
-
 RetailFlow was built to demonstrate practical data engineering concepts:
-
-
 
 End-to-end ETL pipeline development
 
@@ -437,12 +331,6 @@ Cloud deployment
 Automated testing
 
 👩‍💻 Author
-
-
-
 Omika Somvanshi
-
-
-
 GitHub: https://github.com/Omika-somvanshi/RetailFlow
 
