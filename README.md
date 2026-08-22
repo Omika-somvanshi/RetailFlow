@@ -331,6 +331,8 @@ Cloud deployment
 Automated testing
 
 👩‍💻 Author
+
 Omika Somvanshi
+
 GitHub: https://github.com/Omika-somvanshi/RetailFlow
 
